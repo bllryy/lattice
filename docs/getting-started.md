@@ -11,7 +11,7 @@ repositories {
 }
 
 dependencies {
-    implementation("xyz.meowing:lattice-26.3-fabric:1.1.0")
+    implementation("xyz.meowing:lattice-26.3-fabric:1.2.0")
 }
 ```
 

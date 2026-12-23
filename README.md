@@ -22,9 +22,9 @@ Lattice is published per Minecraft version as `xyz.meowing:lattice-<minecraft>-f
 
 | Minecraft | Artifact                | Latest |
 |-----------|-------------------------|--------|
-| 26.3      | `lattice-26.3-fabric`   | 1.1.0  |
-| 26.2      | `lattice-26.2-fabric`   | 1.1.0  |
-| 26.1.2    | `lattice-26.1.2-fabric` | 1.1.0  |
+| 26.3      | `lattice-26.3-fabric`   | 1.2.0  |
+| 26.2      | `lattice-26.2-fabric`   | 1.2.0  |
+| 26.1.2    | `lattice-26.1.2-fabric` | 1.2.0  |
 
 ### Gradle
 
@@ -34,7 +34,7 @@ repositories {
 }
 
 dependencies {
-    implementation("xyz.meowing:lattice-26.3-fabric:1.1.0")
+    implementation("xyz.meowing:lattice-26.3-fabric:1.2.0")
 }
 ```
 
