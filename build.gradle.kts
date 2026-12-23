@@ -80,20 +80,11 @@ publishing {
 	repositories {
 		mavenLocal()
 
-		// Self-hosted Maven. Point it at a server with MAVEN_URL (+ MAVEN_USERNAME /
-		// MAVEN_PASSWORD), as env vars or -P properties; without one it writes a
-		// plain file repository to build/maven.
-		fun setting(name: String) = providers.gradleProperty(name).orElse(providers.environmentVariable(name))
-		val mavenUrl = setting("MAVEN_URL")
+		// Local staging copy of https://bllry.com/maven, which is read-only over HTTP.
+		// scripts/publish.sh syncs build/maven with the server over SSH.
 		maven {
 			name = "bllry"
-			url = uri(mavenUrl.orElse(rootProject.layout.buildDirectory.dir("maven").map { it.asFile.toURI().toString() }).get())
-			if (setting("MAVEN_USERNAME").isPresent) {
-				credentials {
-					username = setting("MAVEN_USERNAME").get()
-					password = setting("MAVEN_PASSWORD").get()
-				}
-			}
+			url = uri(rootProject.layout.buildDirectory.dir("maven"))
 		}
 	}
 }
