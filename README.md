@@ -96,14 +96,29 @@ per-version dependency versions live in `stonecutter.properties.toml`.
 
 ### Releasing
 
-CI (`.forgejo/workflows/ci.yml`) builds every version on each push. To release,
-bump `mod_version` in `gradle.properties`, commit, and push a matching tag
-(`v1.1.0`). The tag build publishes all versions to `https://bllry.com/maven`
-using the `MAVEN_USERNAME` / `MAVEN_PASSWORD` repository secrets.
+Releases are published by hand from a machine with SSH access to the server.
+`https://bllry.com/maven` is read-only over HTTP, and the CI workflow
+(`.forgejo/workflows/ci.yml`) only builds and uploads artifacts.
 
-To publish by hand, run `./gradlew publishAllPublicationsToBllryRepository` with
-`MAVEN_URL`, `MAVEN_USERNAME` and `MAVEN_PASSWORD` set. Without `MAVEN_URL` it
-writes a plain Maven repository to `build/maven/` instead.
+1. Bump `mod_version` in `gradle.properties`. Published versions are never
+   overwritten, so every release needs a new one.
+2. Update the versions shown in `README.md` and `docs/getting-started.md`.
+3. Commit; the script refuses to run with uncommitted changes.
+4. Run the publish script (needs `rsync` and `curl`):
+
+   ```sh
+   MAVEN_SSH_TARGET=user@host ./scripts/publish.sh
+   ```
+
+   Set `MAVEN_SSH_KEY=/path/to/key` to use a specific SSH key. The script pulls
+   the live repository into `build/maven/`, builds and publishes every version
+   into it, lists what will be uploaded, and asks before pushing. It then checks
+   that the new version is live and prints the command for a server snapshot.
+5. Tag the release commit (`v<mod_version>`) and push the tag.
+
+To inspect the output without uploading, run
+`./gradlew publishAllPublicationsToBllryRepository`, which only writes a plain
+Maven repository to `build/maven/`.
 
 Runtime NanoVG natives ship for linux, linux-arm64, windows, macos, and
 macos-arm64.
